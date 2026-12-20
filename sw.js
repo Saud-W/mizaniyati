@@ -1,5 +1,5 @@
 /* ميزانيتي — offline copy of the app, and notifications from the server. */
-const V = 'mizaniyati-v5';
+const V = 'mizaniyati-v6';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', './logo-sm.png', './logo-green.png', './logo-gold.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
