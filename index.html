@@ -293,6 +293,41 @@ body.noauth #tabbar{display:none}
 em.warn{font-style:normal}
 .confetti{position:fixed;top:45%;left:50%;width:8px;height:12px;border-radius:2px;z-index:80;pointer-events:none;animation:cf 1.4s ease-out forwards}
 @keyframes cf{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+.dangertxt{color:#eb6263!important}
+.wcard{display:flex!important;flex-direction:row!important;flex-wrap:nowrap;align-items:center;gap:12px;text-align:start;width:100%;border:1px solid rgba(168,139,255,.45)!important}
+.wcard .rt{display:flex;flex-direction:column;gap:3px;flex:1}
+.wem2{font-size:28px;line-height:1}
+.wrap{position:fixed;inset:0;z-index:90;display:none;flex-direction:column;background:var(--wb);color:var(--wf);padding:calc(env(safe-area-inset-top) + 14px) 22px calc(env(safe-area-inset-bottom) + 18px);transition:background .45s ease;cursor:pointer;-webkit-user-select:none;user-select:none}
+.wrap.on{display:flex}
+.wbars{display:flex;gap:4px;direction:rtl}
+.wbars i{flex:1;height:3px;border-radius:3px;background:currentColor;opacity:.25}
+.wbars i.done,.wbars i.cur{opacity:1}
+.wbars i.cur{animation:wbar .5s ease}
+@keyframes wbar{from{transform:scaleX(0);transform-origin:right}to{transform:scaleX(1);transform-origin:right}}
+.wx{position:absolute;top:calc(env(safe-area-inset-top) + 26px);left:16px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:inherit;font-size:16px;cursor:pointer}
+.wslide{flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px;max-width:440px;width:100%;margin:0 auto}
+.wslide>*{animation:wup .55s cubic-bezier(.2,.8,.2,1) both}
+.wslide>*:nth-child(2){animation-delay:.08s}.wslide>*:nth-child(3){animation-delay:.18s}.wslide>*:nth-child(4){animation-delay:.3s}.wslide>*:nth-child(5){animation-delay:.42s}.wslide>*:nth-child(6){animation-delay:.54s}
+@keyframes wup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.wk{font-size:14px;color:var(--wa);font-weight:600}
+.wem{font-size:56px;line-height:1.1}
+.wbig{font-size:52px;font-weight:800;line-height:1.05;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.wbig small,.wbig2 small{font-size:18px;font-weight:600;margin-inline-start:6px;opacity:.85}
+.wbig2{font-size:40px;font-weight:800;line-height:1.1;color:var(--wa)}
+.wt1{font-size:19px;font-weight:600;margin:0;line-height:1.5}
+.wt2{font-size:16px;margin:0;line-height:1.6}
+.wt3{font-size:14px;margin:0;line-height:1.6;color:var(--wa)}
+.wrow{display:flex;flex-direction:column;gap:6px;margin:4px 0}
+.wrl{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:16px}
+.wrl b{font-variant-numeric:tabular-nums}
+.wline{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.wbar{height:10px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden}
+.wbar i{display:block;height:100%;border-radius:6px;background:var(--wa);transform-origin:right;animation:wgrow .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes wgrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.wch{font-size:13px;opacity:.85}
+.wbtn{margin-top:8px;align-self:flex-start;border:0;border-radius:14px;padding:12px 18px;font:inherit;font-weight:700;background:var(--wa);color:var(--wb);cursor:pointer}
+.whint{text-align:center;font-size:12px;opacity:.55}
+@media (prefers-reduced-motion: reduce){.wslide>*,.wbar i,.wbars i.cur{animation:none}}
 </style>
 </head>
 <body>
@@ -568,6 +603,7 @@ const SB_URL='https://albhrwboofutkmekgron.supabase.co',SB_KEY='sb_publishable_M
 let sbc=null,USER=null,chan=null;
 function normLimits(l){const o={};for(const [k,v] of Object.entries(l||{})){const id=CAT[k]?k:OLD[k];if(id&&!CAT[id].inc&&+v>0)o[id]=(o[id]||0)+ +v}return o}
 function derive(){
+ _cs=null;
  const st=DOCS.get('_settings')||{};
  S={...S0,...st};S.limits=normLimits(st.limits);S.rules=st.rules||{};S.budget=+S.budget||0;S.startDay=clamp(parseInt(S.startDay)||27,1,28);S.opening=+S.opening||0;CURL=S.cur||'SAR';
  TX=[];GOALS=[];BILLS=[];
@@ -626,7 +662,7 @@ async function loadAll(){
  DOCS=new Map(data.map(r=>[r.id,{...r.data,id:r.id}]));
  Store.ready=true;Store.status='cloud';derive();cacheSave();render();
  if(!chan)subscribe();
- if(location.hash==='#review'&&pending().length){history.replaceState(null,'',location.pathname);go('review')}
+ routeHash(location.hash.slice(1))
 }
 function subscribe(){
  chan=sbc.channel('docs-live').on('postgres_changes',{event:'*',schema:'public',table:'docs'},p=>{
@@ -638,7 +674,20 @@ function subscribe(){
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&USER)loadAll()});
 
 /* ---------- money maths ---------- */
-function cycleRange(off=0){const sd=S.startDay,n=new Date();let y=n.getFullYear(),m=n.getMonth();if(n.getDate()<sd)m--;m+=off;return [new Date(y,m,sd).getTime(),new Date(y,m+1,sd).getTime()]}
+let _cs=null;
+function cycleStarts(){
+ if(_cs)return _cs;
+ const sd=S.startDay,n=new Date(),Y=n.getFullYear(),Mo=n.getMonth(),base=i=>new Date(Y,Mo+i,sd).getTime(),out=[];
+ const sal=TX.filter(t=>t.kind==='inc'&&t.cat==='salary').map(t=>startOfDay(t.date)).sort((a,b)=>a-b);
+ if(!sal.length){for(let i=-36;i<=2;i++)out.push(base(i));return _cs=out}
+ for(let i=-36;i<=2;i++){const b=base(i);if(b<sal[0]-5*DAY)out.push(b)}
+ const fbOf=c=>{const d=new Date(c);let e=new Date(d.getFullYear(),d.getMonth()+(d.getDate()>=15?1:0),sd+2).getTime();if(e<c+20*DAY)e=new Date(d.getFullYear(),d.getMonth()+(d.getDate()>=15?2:1),sd+2).getTime();return Math.min(e,c+40*DAY)};
+ let cur=sal[0],g=0;out.push(cur);
+ while(cur<Date.now()+40*DAY&&g++<80){const f=fbOf(cur),nx=sal.find(x=>x>cur+10*DAY),next=nx&&nx<=f?nx:f;out.push(next);cur=next}
+ return _cs=out;
+}
+function cycleRange(off=0){const st=cycleStarts(),now=Date.now();let i=0;for(let k=0;k<st.length;k++)if(st[k]<=now)i=k;const j=clamp(i+off,0,st.length-2);return [st[j],st[j+1]]}
+const nextPay=()=>{const c=cycleRange(0),d=new Date(c[0]),e=new Date(d.getFullYear(),d.getMonth()+(d.getDate()>=15?1:0),S.startDay).getTime();return e>Date.now()?e:c[1]};
 const cycleLabel=c=>MONTHS[new Date(c[0]+14*DAY).getMonth()];
 const cycleText=c=>`الفترة من ${dShort(c[0])} إلى ${dShort(c[1]-DAY)}`;
 const inRange=(L,[s,e])=>L.filter(t=>t.date>=s&&t.date<e);
@@ -756,7 +805,7 @@ VIEWS.home=()=>{
  const cmp=compare(),N=notifs().length,top=catTotals(cur.filter(t=>t.kind==='exp')).slice(0,3);
  const left=S.budget-exp,p=S.budget?exp/S.budget:0,dl=Math.max(1,Math.ceil((cyc[1]-Date.now())/DAY));
  const ups=BILLS.map(b=>({b,d:nextDue(b)})).filter(x=>dueDays(x.d)<=7).sort((a,b)=>a.d-b.d).slice(0,3);
- return homeTop(N)+pendingCard()+installBanner()+demoFlag()+`
+ return homeTop(N)+pendingCard()+wrapCard()+installBanner()+demoFlag()+`
  <button class="card bal" data-act="balance" aria-label="الرصيد الحالي، اضغط للضبط"><span class="bt"><span class="lbl">إجمالي الرصيد الحالي</span><span class="big">${M(balanceNow())}</span>${cmp?`<span class="cmp ${cmp.good?'good':'bad'}">${ic(cmp.good?'trdown':'trend',15)}${cmp.txt}</span>`:S.balSet?'':'<span class="cmp muted">اضغط هنا لضبط رصيدك الحالي</span>'}</span><span class="wt">${ic('wallet',30)}</span></button>
  <div class="duo"><button class="card mini exp" data-act="seeTx" data-v="exp"><span class="mh"><span>المصروفات</span>${ic('outbox',22)}</span>${M(exp)}</button><button class="card mini inc" data-act="seeTx" data-v="inc"><span class="mh"><span>الدخل</span>${ic('inbox',22)}</span>${M(inc)}</button></div>
  ${!TX.length?welcomeHTML():''}
@@ -808,6 +857,8 @@ VIEWS.more=()=>`<header class="top"><h1 class="ttl">المزيد</h1><span class
  <button class="card prof" data-act="editName"><span class="av">${avatarInner()}</span><span class="rt"><b>${S.name?esc(S.name):'اضغط لإضافة اسمك'}</b><span>${statusTxt()}</span></span>${ic('edit',18)}</button>
  ${installBanner(true)}
  <h3 class="gh">أدواتي</h3><div class="card group">
+ ${row('bars','#9887ef','ملخص الشهر الماضي','قصة شهرك بالأرقام 📊','wrap')}
+ ${row('cal','#0aac23','ملخص أسبوعك','آخر ٧ أيام وكم باقي لك 📅','week')}
  ${row('pie','#9887ef','الميزانيات',S.budget?`${M(S.budget)} شهرياً`:'حدد ميزانيتك','push','budgets')}
  ${row('target','#0aac23','الأهداف المالية',GOALS.length?countAr(GOALS.length,'هدف واحد','هدفين','أهداف','هدف'):'ادخر لشي تبغاه','push','goals')}
  ${row('cal','#d28e05','الالتزامات والاشتراكات',BILLS.length?countAr(BILLS.length,'التزام واحد','التزامين','التزامات','التزام'):'فواتير وأقساط واشتراكات','push','bills')}
@@ -1010,7 +1061,7 @@ function openBackup(){openSheet('backup',shHead('النسخ الاحتياطي')
 let deferredPrompt=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e});
 function openInstall(){openSheet('install',shHead('تثبيت التطبيق')+(isStandalone()?`<p class="muted">التطبيق مثبّت ويشتغل من الشاشة الرئيسية.</p>`:`${deferredPrompt?`<button class="btn" data-act="doInstall">${ic('download',18)} تثبيت الآن</button>`:''}<ol class="steps"><li>افتح رابط التطبيق في <b>Safari</b>.</li><li>اضغط زر المشاركة تحت الشاشة.</li><li>اختر <b>إضافة إلى الشاشة الرئيسية</b> ثم <b>إضافة</b>.</li><li>افتح «ميزانيتي» من أيقونته، ويشتغل بشاشة كاملة وبدون إنترنت.</li></ol><p class="note">ابدأ استخدامه من الأيقونة، لأن بيانات التطبيق المثبّت منفصلة عن Safari. ولو حذفت الأيقونة تنحذف بياناتها معها، فخذ نسخة احتياطية من «المزيد» كل فترة.</p><p class="muted small" style="margin-top:12px">في أندرويد: من قائمة Chrome اختر «تثبيت التطبيق».</p>`))}
-function openAbout(){openSheet('about',shHead('حول التطبيق')+`<div class="card center" style="padding:22px"><span class="wt" style="margin:0 auto 12px">${ic('bars',30)}</span><h2>ميزانيتي</h2><p class="muted small">الإصدار 3.0</p></div><p class="muted" style="margin-top:14px;line-height:1.7">تطبيق شخصي يحسب ميزانيتك ومصاريفك. رسائل البنك توصل لخادمك الخاص بس، ومحد غيرك يوصل لها. بياناتك محفوظة في حسابك على خادمك الخاص في Supabase.</p>`)}
+function openAbout(){openSheet('about',shHead('حول التطبيق')+`<div class="card center" style="padding:22px"><span class="wt" style="margin:0 auto 12px">${ic('bars',30)}</span><h2>ميزانيتي</h2><p class="muted small">الإصدار 3.1</p></div><p class="muted" style="margin-top:14px;line-height:1.7">تطبيق شخصي يحسب ميزانيتك ومصاريفك. رسائل البنك توصل لخادمك الخاص بس، ومحد غيرك يوصل لها. بياناتك محفوظة في حسابك على خادمك الخاص في Supabase.</p>`)}
 
 /* ---------- SMS, demo, backup ---------- */
 function importSms(){
@@ -1098,7 +1149,7 @@ function reviewHTML(t){
  }else{
   body=`<div class="lab">${r==='income'?'وش مصدرها؟':'وش تصنيفه؟'}</div><div class="cg">${cats.map(x=>`<button class="ct${x===c.cat?' on':''}" data-act="rvCat" data-v="${x}" style="${cv(x)}">${ci(x,20)}<span>${CAT[x].n}</span></button>`).join('')}</div>${fld('rvName',label+' باسم أوضح (اختياري)',ruleName(t.key)||'',`placeholder="${esc(t.merchant)}" autocomplete="off" maxlength="40"`)}${t.key?`<p class="muted small" style="margin-top:10px;line-height:1.6">بيتذكّر التطبيق هذا التصنيف، وأي عملية جاية من «${esc(t.merchant)}» تتصنّف لحالها${same?`. وبيطبّقه بعد على ${countAr(same,'عملية ثانية','عمليتين','عمليات','عملية')} تنتظر`:''}.</p>`:''}`;
  }
- return shHead(RTITLE[r]||RTITLE.unknown)+`<div class="card hint">${ci(t.cat)}<span><b>${esc(t.merchant)}</b><br><span class="muted small">${M(Math.abs(t.amount))} · ${dayLabel(t.date)} ${timeLabel(t.date)}${t.acct?' · حساب '+esc(t.acct):''}${t.approx?' · '+esc(t.origAmount+' '+t.origCur):''}</span></span></div>${body}<button class="btn" data-act="rvSave" style="margin-top:16px">حفظ</button><button class="btn ghost" data-act="close">بعدين</button>`;
+ return shHead(RTITLE[r]||RTITLE.unknown)+`<div class="card hint">${ci(t.cat)}<span><b>${esc(t.merchant)}</b><br><span class="muted small">${M(Math.abs(t.amount))} · ${dayLabel(t.date)} ${timeLabel(t.date)}${t.acct?' · حساب '+esc(t.acct):''}${t.approx?' · '+esc(t.origAmount+' '+t.origCur):''}</span></span></div>${body}<button class="btn" data-act="rvSave" style="margin-top:16px">حفظ</button><button class="btn ghost" data-act="close">بعدين</button><button class="btn ghost dangertxt" data-act="rvDel">${ic('trash',18)} مب عملية؟ احذفها</button>`;
 }
 const spLeftTxt=l=>l>0.009?`باقي ${M(l)} بدون تصنيف`:l<-0.009?`المجموع أكثر من المبلغ بـ ${M(-l)}`:'المبلغ كله مصنّف ✓';
 function openReview(id){const t=TX.find(x=>x.id===id);if(!t)return;if(!t.review){openTx(id);return}sheetCtx={id,cat:t.cat,splits:t.review==='atm'?[{amt:String(Math.abs(t.amount)),cat:''}]:null};openSheet('review',reviewHTML(t))}
@@ -1119,7 +1170,7 @@ async function rvSave(){
  closeSheet();await putMany(docs);
  if(t.key)await saveSettings({rules:trimRules({...S.rules,[t.key]:{cat,...(name?{name}:{}),label:t.merchant}})});
  toast(docs.length>1?`تم تصنيف ${docs.length} عمليات، وبتذكّره المرة الجاية`:'تم، وبتذكّره المرة الجاية');
- if(cat==='salary'){const day=new Date(t.date).getDate();if(day<=28&&day!==S.startDay)setTimeout(()=>toast(`راتبك نزل يوم ${day}. أخلي شهرك المالي يبدأ من هذا اليوم؟`,'نعم',()=>saveSettings({startDay:day}).then(ok=>ok&&toast('تم'))),2800)}
+ if(cat==='salary'){const day=new Date(t.date).getDate();if(day<=28&&day!==S.startDay)saveSettings({startDay:day});setTimeout(()=>{if(inRange(TX,cycleRange(-1)).length)toast('💰 نزل راتبك! ملخص الشهر اللي راح جاهز','شوفه',()=>openWrap(-1));else toast('💰 نزل راتبك! بداية شهر جديد 🎉')},2600)}
  nextReview();
 }
 function nextReview(){if(UI.view!=='review')return;const n=pending()[0];if(n)setTimeout(()=>openReview(n.id),350)}
@@ -1166,6 +1217,126 @@ async function forgot(){const e=$('#aEmail'),email=e&&e.value.trim();if(!email){
 function openNewPass(){openSheet('pass',shHead('كلمة مرور جديدة')+`<form id="passForm"><input id="nPass" class="field" type="password" autocomplete="new-password" minlength="8" required dir="ltr" aria-label="كلمة المرور الجديدة"><button class="btn" type="submit">حفظ</button></form>`)}
 
 /* ---------- actions ---------- */
+/* ---------- routes from notifications ---------- */
+function routeHash(h){
+ if(!h||!Store.ready||Store.status==='auth')return false;
+ if(h==='review'){if(!pending().length)return false;go('review')}
+ else if(h==='wrapped')openWrap(-1);
+ else if(h==='week')openWeek();
+ else return false;
+ history.replaceState(null,'',location.pathname);return true;
+}
+
+/* ---------- monthly story (Wrapped) ---------- */
+const CEM={food:'🍔',grocery:'🛒',fuel:'⛽',shop:'🛍️',bills:'🧾',subs:'📺',fun:'🎡',health:'💊',transfer:'💸',other:'📦',cash:'💵',fees:'🏦',family:'👨‍👩‍👦',rent:'🏠',debt:'📉',house:'🏡'};
+const em=c=>CEM[c]||'📦';
+const WCOL={good:['#0b3b2c','#e3f8ee','#6fe0ac'],bad:['#4a1515','#fde9e9','#f59a9a'],warn:['#46310a','#fdf2d9','#f5c46a'],info:['#26215C','#eeedfe','#afa9ec']};
+const RY=' ريال';
+function wrapSlides(off){
+ const c=cycleRange(off),p=cycleRange(off-1),mon=cycleLabel(c);
+ const L=inRange(TX,c).filter(t=>t.kind!=='int'),P=inRange(TX,p).filter(t=>t.kind!=='int');
+ const E=L.filter(t=>t.kind==='exp'),PE=P.filter(t=>t.kind==='exp');
+ const inc=sumK(L,'inc'),exp=sumK(L,'exp'),saved=inc-exp,psaved=sumK(P,'inc')-sumK(P,'exp');
+ const nm=S.name?esc(S.name.trim().split(/\s+/)[0]):'',ya=nm?'يا '+nm:'';
+ const sl=[];
+ if(!L.length)return [{k:'info',h:`<div class="wk">شهر ${mon}</div><div class="wem">📭</div><p class="wt1">ما فيه عمليات مسجلة في هالشهر</p><p class="wt3">أول ما توصل رسايل البنك، يصير لك ملخص كامل هنا.</p>`}];
+
+ /* 1 — the headline */
+ if(inc>0&&saved>=0){
+  const r=pct(saved,inc),d=P.length?saved-psaved:null;
+  sl.push({k:'good',h:`<div class="wk">شهر ${mon}</div><div class="wem">${r>=20?'😎':'🙂'}</div><p class="wt1">${r>=20?'ما شاء الله عليك':'طلعت منها على خير'} ${ya}، وفّرت</p><div class="wbig"><span data-count="${Math.round(saved)}">0</span><small>${RY}</small></div><p class="wt2">${r}٪ من دخلك ${r>=20?'💪':''}</p>${d!=null&&Math.abs(d)>=1?`<p class="wt3">${d>=0?`أحسن من الشهر اللي قبله بـ${fmtN(d,false)} 👏`:`أقل من الشهر اللي قبله بـ${fmtN(-d,false)}… نعوضها 🤝`}</p>`:''}`});
+ }else if(inc>0){
+  sl.push({k:'bad',h:`<div class="wk">شهر ${mon}</div><div class="wem">🫠</div><p class="wt1">جبت العيد هالشهر ${ya}</p><div class="wbig">−<span data-count="${Math.round(-saved)}">0</span><small>${RY}</small></div><p class="wt2">صرفت أكثر من دخلك بهالمبلغ</p><p class="wt3">لا تشيل هم، الشهر الجاي نضبطها. كمّل وأوريك وين راحت 👇</p>`});
+ }else{
+  sl.push({k:'info',h:`<div class="wk">شهر ${mon}</div><div class="wem">🧾</div><p class="wt1">صرفت هالشهر</p><div class="wbig"><span data-count="${Math.round(exp)}">0</span><small>${RY}</small></div><p class="wt3">وما سجّلت فيه دخل، فما أقدر أحسب كم وفّرت.</p>`});
+ }
+
+ /* 2 — where it went */
+ const ct=catTotals(E).filter(x=>x[1]>0).slice(0,3),pc=Object.fromEntries(catTotals(PE));
+ if(ct.length){
+  const mx=ct[0][1];
+  sl.push({k:'info',h:`<div class="wk">وين راحت فلوسك 💸</div>${ct.map(([id,v],i)=>{const pv=pc[id]||0,ch=pv>0?Math.round((v-pv)/pv*100):null;return `<div class="wrow" style="animation-delay:${.15*i+.1}s"><div class="wrl"><span>${em(id)} ${CAT[id].n}</span><b>${fmtN(v,false)}</b></div><div class="wbar"><i style="width:${Math.max(6,v/mx*100)}%"></i></div>${ch!=null&&Math.abs(ch)>=5?`<span class="wch">${ch>0?'⬆️ زاد':'⬇️ نقص'} ${Math.abs(ch)}٪ عن الشهر اللي قبله</span>`:''}</div>`}).join('')}<p class="wt3">${pct(ct[0][1],exp)}٪ من صرفك راح على ${CAT[ct[0][0]].n} ${em(ct[0][0])}</p>`});
+ }
+
+ /* 3 — budgets */
+ const lim=Object.entries(S.limits||{});
+ if(lim.length){
+  const st=lim.map(([id,l])=>({id,l,v:E.filter(t=>t.cat===id).reduce((a,t)=>a+t.amount,0)})),over=st.filter(x=>x.v>x.l);
+  sl.push({k:over.length?'bad':'good',h:`<div class="wk">الميزانيات ${over.length?'🚨':'✅'}</div>${st.map(x=>`<div class="wrl wline"><span>${x.v>x.l?'🔴':'✅'} ${em(x.id)} ${CAT[x.id].n}</span><b>${x.v>x.l?'تعدّيت بـ'+fmtN(x.v-x.l,false):'باقي '+fmtN(x.l-x.v,false)}</b></div>`).join('')}<p class="wt3">${over.length?'الشهر الجاي شد حيلك فيها 💪':'التزمت بكل ميزانياتك، كفو 👌'}</p>`});
+ }
+
+ /* 4 — habits */
+ const H=[],pos=E.filter(t=>t.amount>0);
+ const mt=merchTotals(pos).sort((a,b)=>b.c-a.c)[0];
+ if(mt&&mt.c>=3)H.push(`<div class="wbig2">${mt.c} مرة</div><p class="wt1">${em(mt.cat)} ${esc(mt.n)} = ${fmtN(mt.v,false)}${RY}</p>`);
+ const sm=pos.filter(t=>t.amount<15),smv=sm.reduce((a,t)=>a+t.amount,0);
+ if(sm.length>=5)H.push(`<p class="wt2">☕ ${fmtN(smv,false)}${RY} راحت على ${countAr(sm.length,'عملية وحدة','عمليتين','عمليات','عملية')} صغيرة (أقل من ١٥)… هذي اللي ما ننتبه لها</p>`);
+ const dm={};for(const t of pos)dm[ymd(t.date)]=(dm[ymd(t.date)]||0)+t.amount;
+ const bd=Object.entries(dm).sort((a,b)=>b[1]-a[1])[0];
+ if(bd)H.push(`<p class="wt2">📅 أغلى يوم: ${dShort(new Date(bd[0]+'T12:00').getTime())}، صرفت فيه ${fmtN(bd[1],false)}</p>`);
+ const ntp=pct(pos.filter(t=>new Date(t.date).getHours()<5).reduce((a,t)=>a+t.amount,0),exp);
+ if(ntp>=20)H.push(`<p class="wt2">🌙 ${ntp}٪ من صرفك بعد ١٢ الليل</p>`);
+ if(H.length)sl.push({k:'warn',h:`<div class="wk">عاداتك 👀</div>${H.join('')}`});
+
+ /* 5 — subscriptions and goals */
+ const G=[],sub=E.filter(t=>t.cat==='subs').reduce((a,t)=>a+t.amount,0);
+ if(sub>0)G.push(`<p class="wt1">📺 اشتراكاتك: ${fmtN(sub,false)}${RY}</p><p class="wt3">يعني تقريباً ${fmtN(sub*12,false)} بالسنة</p>`);
+ for(const g of GOALS.slice(0,2)){const s=+g.saved||0,tg=+g.target||0;if(!tg)continue;const left=tg-s,mo=+g.monthly>0?Math.ceil(left/(+g.monthly)):0;
+  G.push(`<div class="wrl wline"><span>🎯 ${esc(g.name)}</span><b>${pct(s,tg)}٪</b></div><div class="wbar"><i style="width:${Math.max(3,Math.min(100,s/tg*100))}%"></i></div>${mo&&left>0?`<p class="wt3">لو ثبّتت ${fmtN(+g.monthly,false)} بالشهر، توصل بعد ${monthsAr(mo)}</p>`:''}`)}
+ if(G.length)sl.push({k:'info',h:`<div class="wk">التزاماتك وأهدافك ✨</div>${G.join('')}`});
+
+ /* 6 — next month */
+ const nc=cycleRange(off+1),bt=BILLS.map(b=>({b,d:nextDue(b)})).filter(x=>x.d>=nc[0]&&x.d<nc[1]).reduce((a,x)=>a+(+x.b.amount||0),0);
+ const chm=merchTotals(pos.filter(t=>!['bills','subs','debt','transfer','rent','family','fees','cash','house'].includes(t.cat))).filter(m=>m.c>=3).sort((a,b)=>b.v-a.v)[0];
+ const N=[];
+ if(bt>0)N.push(`<p class="wt2">🧾 التزاماتك الجاية: ${fmtN(bt,false)}${RY}</p>`);
+ if(chm){const sv=Math.round(chm.v/2);N.push(`<p class="wt1">لو قللت ${esc(chm.n)} للنص</p><div class="wbig2">+${fmtN(sv,false)}<small>${RY}</small></div><p class="wt3">${GOALS[0]?`تقرّبك من «${esc(GOALS[0].name)}» 🎯`:'توفرها لك بالشهر 💰'}</p><button class="wbtn" data-wact="deal">قبلت التحدي 💪</button>`)}
+ if(N.length)sl.push({k:chm?'warn':'info',h:`<div class="wk">الشهر الجاي 🚀</div>${N.join('')}`});
+
+ /* last — what still needs a category */
+ const pn=pending().length;
+ if(pn)sl.push({k:'warn',h:`<div class="wem">📝</div><p class="wt1">باقي ${countAr(pn,'عملية وحدة','عمليتين','عمليات','عملية')} ما صنّفتها</p><p class="wt3">صنّفها عشان أرقامك تطلع أدق</p><button class="wbtn" data-wact="review">صنّف الباقي</button>`});
+ return sl;
+}
+let WR=null;
+function openWrap(off){
+ closeSheet();WR={sl:wrapSlides(off),i:0};
+ let el=$('#wrap');if(!el){el=document.createElement('div');el.id='wrap';el.setAttribute('role','dialog');el.setAttribute('aria-label','ملخص الشهر');document.body.appendChild(el)}
+ el.className='wrap on';document.body.classList.add('lock');lsSet('mb.wrapSeen',String(cycleRange(off)[0]));drawWrap();
+}
+function drawWrap(){
+ const el=$('#wrap'),s=WR.sl[WR.i],[bg,fg,ac]=WCOL[s.k]||WCOL.info;
+ el.style.cssText=`--wb:${bg};--wf:${fg};--wa:${ac}`;
+ el.innerHTML=`<div class="wbars">${WR.sl.map((_,j)=>`<i class="${j<WR.i?'done':j===WR.i?'cur':''}"></i>`).join('')}</div><button class="wx" data-wact="close" aria-label="إغلاق">✕</button><div class="wslide" aria-live="polite">${s.h}</div><div class="whint">${WR.i<WR.sl.length-1?'اضغط للتالي ←':'اضغط للإغلاق'}</div>`;
+ const red=(()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}})();
+ for(const n of el.querySelectorAll('[data-count]')){const end=+n.dataset.count;if(red){n.textContent=fmtN(end,false);continue}let t0=null;const step=t=>{t0=t0||t;const p=Math.min((t-t0)/1300,1);n.textContent=fmtN(end*(1-Math.pow(1-p,3)),false);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+}
+function closeWrap(){const el=$('#wrap');if(el)el.className='wrap';document.body.classList.remove('lock');WR=null;render()}
+document.addEventListener('click',e=>{
+ if(!WR||!e.target.closest('#wrap'))return;e.stopPropagation();e.preventDefault();
+ const a=e.target.closest('[data-wact]');
+ if(a){const k=a.dataset.wact;if(k==='close')return closeWrap();if(k==='review'){closeWrap();go('review');return}if(k==='deal'){toast('اتفقنا 💪 بنشوف الشهر الجاي');return}}
+ if(e.clientX>innerWidth*0.72){if(WR.i>0){WR.i--;drawWrap()}return}
+ if(WR.i<WR.sl.length-1){WR.i++;drawWrap()}else closeWrap();
+},true);
+document.addEventListener('keydown',e=>{if(!WR)return;if(e.key==='Escape')closeWrap();else if(e.key==='ArrowLeft'&&WR.i<WR.sl.length-1){WR.i++;drawWrap()}else if(e.key==='ArrowRight'&&WR.i>0){WR.i--;drawWrap()}});
+const wrapCard=()=>{
+ const c=cycleRange(-1),cur=cycleRange(0);
+ if(Date.now()-cur[0]>10*DAY||lsGet('mb.wrapSeen')===String(c[0])||!inRange(TX,c).length)return '';
+ return `<button class="card wcard" data-act="wrap"><span class="wem2">📊</span><span class="rt"><b>ملخص شهر ${cycleLabel(c)} جاهز</b><span class="muted small">شوف وش صار بفلوسك قبل ما تصرف ريال 👀</span></span>${ic('chev',18)}</button>`;
+};
+
+/* ---------- the week ---------- */
+function openWeek(){
+ const s=startOfDay(Date.now())-6*DAY,L=TX.filter(t=>t.date>=s&&t.kind==='exp'),sp=sumK(L,'exp'),ct=catTotals(L).filter(x=>x[1]>0).slice(0,5);
+ const bal=balanceNow(),dl=Math.max(1,Math.ceil((nextPay()-Date.now())/DAY)),per=bal/dl;
+ const near=Object.entries(S.limits||{}).map(([id,l])=>{const v=inRange(TX,cycleRange(0)).filter(t=>t.kind==='exp'&&t.cat===id).reduce((a,t)=>a+t.amount,0);return {id,l,v}}).filter(x=>x.v>=x.l*0.8);
+ const mood=bal<=0?'🚨 رصيدك خلص قبل الراتب… خفّف لين ينزل':per<50?'⚠️ الوضع ضيّق… هالأيام خلّك على الضروري':'تقدر 💪';
+ openSheet('week',shHead('أسبوعك 📅')+`<div class="card center" style="padding:20px 16px"><span class="muted small">صرفت آخر ٧ أيام</span><div style="font-size:32px;font-weight:700;margin:6px 0">${M(sp)}</div><p class="muted small" style="line-height:1.7;margin:0">باقي لك ${M(bal)} و${daysAr(dl)} على الراتب<br>يعني ${M(Math.max(0,per),{dec:false})} باليوم · ${mood}</p></div>`
+  +(near.length?`<div class="card list">${near.map(x=>`<div class="txr">${ci(x.id)}<span class="tt"><b>${x.v>x.l?'🚨':'⚠️'} ${CAT[x.id].n}</b><span>${x.v>x.l?'تعدّيت الحد بـ '+fmtN(x.v-x.l,false):'باقي '+fmtN(x.l-x.v,false)+' وتخلص الميزانية'}</span></span></div>`).join('')}</div>`:'')
+  +(ct.length?`<h3 class="gh">وين راحت هالأسبوع</h3><div class="card list">${ct.map(([id,v])=>`<div class="txr">${ci(id)}<span class="tt"><b>${em(id)} ${CAT[id].n}</b></span>${M(v)}</div>`).join('')}</div>`:`<div class="card">${emptyHTML('spark','ما صرفت شي هالأسبوع','أسبوع هادي 😌')}</div>`));
+}
+
 const ACT={
  tab:el=>go(el.dataset.v),push:el=>push(el.dataset.v),back:()=>back(),close:()=>closeSheet(),
  add:()=>openTx(),editTx:el=>openTx(el.dataset.id),
@@ -1228,7 +1399,9 @@ const ACT={
  payRec:async()=>{const b=DOCS.get(sheetCtx.id);if(!b)return;const due=nextDue(b);closeSheet();await putMany([{...b,paidUntil:due},{id:'m_'+uid(),amount:+b.amount,kind:'exp',cat:normCat(b.cat,'exp'),merchant:b.name,date:Date.now(),src:'bill',created:Date.now()}]);toast('تم، وسجّلتها في المصروفات')},
  payOnly:async()=>{const b=DOCS.get(sheetCtx.id);if(!b)return;const due=nextDue(b);closeSheet();await put({...b,paidUntil:due});toast('تم — موعدها الجاي '+dShort(nextDue({...b,paidUntil:due})))},
  useSmsBal:el=>{$('#balIn').value=el.dataset.v},
- saveBal:async()=>{const v=numIn('balIn');if(!isFinite(v)){toast('اكتب رقم صحيح');return}const net=TX.reduce((a,t)=>a+(t.kind==='inc'?t.amount:-t.amount),0);if(await saveSettings({opening:Math.round((v-net)*100)/100,balSet:true})){closeSheet();toast('تم ضبط الرصيد')}},
+ rvDel:()=>{const id=sheetCtx&&sheetCtx.id;if(!id)return;confirmBox('تحذف هذي العملية؟','بتنحذف نهائياً وما تنحسب في أرقامك.','احذفها',async()=>{await del(id);toast('تم الحذف');nextReview()})},
+ wrap:()=>openWrap(-1),week:()=>openWeek(),
+ saveBal:async()=>{const v=numIn('balIn');if(!isFinite(v)){toast('اكتب رقم صحيح');return}const net=TX.reduce((a,t)=>a+(t.kind==='inc'?t.amount:t.kind==='exp'?-t.amount:0),0);if(await saveSettings({opening:Math.round((v-net)*100)/100,balSet:true})){closeSheet();toast('تم ضبط الرصيد')}},
  saveDay:async()=>{const v=parseInt(nd($('#dayIn').value));if(!(v>=1&&v<=28)){toast('اختر يوم من 1 إلى 28');return}if(await saveSettings({startDay:v})){closeSheet();toast('تم الحفظ')}},
  pickCur:async el=>{if(await saveSettings({cur:el.dataset.v}))closeSheet()},
  saveName:async()=>{if(await saveSettings({name:$('#nameIn').value.trim().slice(0,30)}))closeSheet()},
@@ -1280,8 +1453,8 @@ function start(d){
  d=d||{};if(d.ui)Object.assign(UI,d.ui);if(typeof d.sms==='string')UI.smsDraft=d.sms;
  for(const e of document.querySelectorAll('[data-ic]'))e.outerHTML=ic(e.dataset.ic,e.dataset.ic==='plus'?28:24);
  initStore();
- addEventListener('hashchange',()=>{if(location.hash==='#review'&&Store.ready){history.replaceState(null,'',location.pathname);go('review')}});
- if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.go==='review'&&Store.ready)go('review')});
+ addEventListener('hashchange',()=>routeHash(location.hash.slice(1)));
+ if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.go)routeHash(e.data.go)});
  if(d.draft)setTimeout(()=>openTx(d.draft.editId,d.draft),80);
  if('serviceWorker' in navigator&&!inClaude()&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }

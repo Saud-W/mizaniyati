@@ -1,5 +1,5 @@
 /* ميزانيتي — offline copy of the app, and notifications from the server. */
-const V = 'mizaniyati-v3';
+const V = 'mizaniyati-v4';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -37,7 +37,8 @@ self.addEventListener('notificationclick', e => {
   e.notification.close();
   const url = new URL((e.notification.data && e.notification.data.url) || './#review', self.registration.scope).href;
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
-    for (const c of list) { if (c.url.startsWith(self.registration.scope)) { c.postMessage({ go: 'review' }); return c.focus(); } }
+    const go = new URL(url).hash.slice(1) || 'review';
+    for (const c of list) { if (c.url.startsWith(self.registration.scope)) { c.postMessage({ go }); return c.focus(); } }
     return self.clients.openWindow(url);
   }));
 });
