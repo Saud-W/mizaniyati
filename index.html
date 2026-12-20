@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ميزانيتي</title>
 <meta name="claude:search" content="تطبيق ميزانية ومصاريف شخصي بواجهة داكنة بنفسجية مثل تطبيقات البنوك والمالية في الجوال. يقرأ رسائل البنك النصية الملصوقة ويصنف المعاملات تلقائياً، وفيه رصيد ودخل ومصروفات ورسوم بيانية وتحليلات وميزانية لكل تصنيف وأهداف ادخار والتزامات واشتراكات. Personal budget and expense tracker app with bank SMS parsing, charts, budgets, savings goals and bills.">
-<meta name="theme-color" content="#0C0919">
+<meta name="theme-color" content="#07090E">
 <meta name="color-scheme" content="dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#0C0919;--line:rgba(255,255,255,.08);--ink:#fff;--ink2:#B6B0D6;--ink3:#8A84AE;--p2:#A88BFF;--pg:linear-gradient(135deg,#6B3CF2,#9E70FF);--green:#2EE59D;--red:#FF6B81;--yellow:#FFC23D;--r:24px;--tabh:76px;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
@@ -328,6 +328,109 @@ em.warn{font-style:normal}
 .wbtn{margin-top:8px;align-self:flex-start;border:0;border-radius:14px;padding:12px 18px;font:inherit;font-weight:700;background:var(--wa);color:var(--wb);cursor:pointer}
 .whint{text-align:center;font-size:12px;opacity:.55}
 @media (prefers-reduced-motion: reduce){.wslide>*,.wbar i,.wbars i.cur{animation:none}}
+/* ===== v4 glass theme ===== */
+:root{--bg:#07090E;--line:rgba(255,255,255,.09);--ink:#fff;--ink2:#A9B1C2;--ink3:#7C8597;--p2:#00FFA3;--pg:linear-gradient(135deg,#00FFA3,#00D68F);--green:#00FFA3;--red:#FF7A8A;--yellow:#FFAA00;--vio:#6E38FF;--teal:#00E5FF;--r:22px;--glass:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.025));--gb:rgba(255,255,255,.1)}
+body{font-family:"IBM Plex Sans Arabic",-apple-system,"SF Arabic",system-ui,sans-serif}
+body::before{background:radial-gradient(70% 45% at 0% 0%,rgba(0,255,163,.16),transparent 70%),radial-gradient(70% 45% at 100% 55%,rgba(110,56,255,.18),transparent 70%),radial-gradient(60% 40% at 10% 100%,rgba(0,229,255,.08),transparent 70%)}
+.card{background:var(--glass);border:1px solid var(--gb);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 10px 30px rgba(0,0,0,.25);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3)}
+.list .card,.card .card{-webkit-backdrop-filter:none;backdrop-filter:none}
+.icbtn{border-radius:50%;background:rgba(255,255,255,.06);border-color:var(--gb);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.icbtn.on{background:rgba(0,255,163,.16);border-color:rgba(0,255,163,.4);color:var(--green)}
+.av{background:radial-gradient(circle at 30% 25%,#1c3a35,#121824);color:#7CFFD0;box-shadow:0 0 0 1.5px rgba(0,255,163,.45),0 0 18px rgba(0,255,163,.25)}
+.badge{background:var(--green);color:#04140d;box-shadow:0 0 0 2px var(--bg)}
+.dot{background:var(--green)}
+.link{color:var(--green)}
+.pill{border-radius:999px;background:rgba(255,255,255,.06);border-color:var(--gb)}
+/* floating nav */
+.tabbar{bottom:calc(10px + var(--sab));width:min(448px,calc(100% - 24px));padding:6px 8px;border-radius:30px;border:1px solid rgba(255,255,255,.12);background:rgba(20,24,34,.62);-webkit-backdrop-filter:blur(24px) saturate(1.5);backdrop-filter:blur(24px) saturate(1.5);box-shadow:0 14px 40px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08);align-items:center}
+.tabbar button{min-height:54px;border-radius:22px;color:var(--ink3)}
+.tabbar button[aria-current=page]{color:var(--green);background:rgba(255,255,255,.07)}
+.fab{width:56px;height:46px;border-radius:16px;background:linear-gradient(135deg,#00FFA3,#00C98A);color:#04140d;box-shadow:0 0 22px rgba(0,255,163,.45),inset 0 1px 0 rgba(255,255,255,.5);transform:none;margin:0}
+#app{padding-bottom:calc(var(--tabh) + var(--sab) + 40px)}
+/* buttons, forms */
+.btn{background:linear-gradient(135deg,#00FFA3,#00C98A);color:#04140d;box-shadow:0 0 26px rgba(0,255,163,.32),inset 0 1px 0 rgba(255,255,255,.45)}
+.btn.ghost{background:rgba(255,255,255,.05);color:#fff;border:1px solid var(--gb)}
+.btn.white{background:#fff;color:#04140d}
+.field{background:rgba(255,255,255,.05);border-color:var(--gb)}
+.field:focus{border-color:rgba(0,255,163,.55);background:rgba(0,255,163,.05)}
+.seg{border-radius:999px;background:rgba(255,255,255,.05);border-color:var(--gb)}
+.seg button{border-radius:999px}
+.seg button.on{background:linear-gradient(90deg,rgba(0,255,163,.85),rgba(158,140,255,.85));color:#04140d;box-shadow:0 0 18px rgba(0,255,163,.3)}
+.sw[aria-checked=true]{background:var(--green)}
+.ck.on{background:var(--green);color:#04140d}
+.chip{border-radius:999px;border-color:var(--gb)}
+.chip.on{background:rgba(0,255,163,.12);border-color:rgba(0,255,163,.5);color:#fff}
+.ct{border-color:var(--gb);background:rgba(255,255,255,.04)}
+.ct.on{border-color:var(--green);background:rgba(0,255,163,.08);box-shadow:0 0 16px rgba(0,255,163,.25)}
+.note{background:rgba(0,255,163,.07);border-color:rgba(0,255,163,.22);color:#D8FFF0}
+.sheet{background:rgba(16,20,30,.92);-webkit-backdrop-filter:blur(28px);backdrop-filter:blur(28px);border-color:var(--gb)}
+.scrim{background:rgba(3,5,9,.6)}
+.toast{background:rgba(24,30,42,.95);border-color:rgba(0,255,163,.3)}
+.tbtn{color:var(--green)}
+.wt{background:rgba(255,255,255,.07);color:var(--green);box-shadow:none;border:1px solid var(--gb);border-radius:16px}
+.empty .ei{background:rgba(0,255,163,.1);color:var(--green)}
+.bar i{background:linear-gradient(90deg,#00FFA3,#6E38FF)}
+.ci{border:1px solid rgba(255,255,255,.08)}
+.txr{border-bottom-color:rgba(255,255,255,.07)}
+.neg{color:#fff}
+.txr .neg{color:#fff}
+.ins{background:linear-gradient(160deg,rgba(255,170,0,.16),rgba(255,170,0,.04));border-color:rgba(255,170,0,.3)}
+.ins>.ic,.ins b{color:#FFC04D}
+.bc i{background:linear-gradient(180deg,rgba(158,140,255,.55),rgba(110,56,255,.35));border-radius:10px}
+.bc.on i{background:linear-gradient(180deg,#B9A6FF,#6E38FF);box-shadow:0 0 20px rgba(110,56,255,.5)}
+/* home v4 */
+.hhead{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px}
+.hhead .who{display:flex;align-items:center;gap:10px}
+.hhead .who b{display:block;font-size:17px;line-height:1.2}
+.brand{display:flex;align-items:center;justify-content:center;gap:8px;margin:4px 0 8px}
+.brand img{width:34px;height:34px;filter:drop-shadow(0 0 10px rgba(0,255,163,.35))}
+.brand b{font-size:22px;font-weight:700}
+.lpill{display:flex;width:max-content;max-width:100%;margin:0 auto 14px;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;font-size:12.5px;color:var(--ink2);background:rgba(255,255,255,.05);border:1px solid var(--gb)}
+.lpill i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(0,255,163,.15)}
+.lpill.late i{background:var(--yellow);box-shadow:0 0 0 4px rgba(255,170,0,.15)}
+.lpill.off i{background:var(--ink3);box-shadow:none}
+.balv4{display:flex!important;align-items:center;justify-content:space-between;gap:14px;padding:20px}
+.balv4 .bt{display:grid;gap:4px}
+.balv4 .big{font-size:clamp(26px,8.4vw,36px)}
+.balv4 .bt{flex:1}
+.perday{display:inline-flex;align-items:center;gap:6px;width:max-content;max-width:100%;margin-top:6px;padding:5px 12px;border-radius:999px;font-size:12.5px;font-weight:600;color:#9BFFD6;background:rgba(0,255,163,.1);border:1px solid rgba(0,255,163,.28)}
+.perday.low{color:#FFD08A;background:rgba(255,170,0,.1);border-color:rgba(255,170,0,.3)}
+.dring{position:relative;width:88px;height:88px;flex:none}
+.dring svg{width:88px;height:88px}
+.dring svg{display:block;filter:drop-shadow(0 0 10px rgba(0,255,163,.35))}
+.dring span{position:absolute;inset:0;display:grid;place-content:center;text-align:center;line-height:1.1}
+.dring b{font-size:26px}
+.dring small{font-size:11px;color:var(--ink2)}
+.kpis{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:10px}
+.kpi{display:grid!important;gap:4px;padding:14px;text-align:start}
+.kpi .kh{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink2)}
+.kpi .kh .ic{color:var(--c,var(--green))}
+.kpi b{font-size:21px;font-weight:700;line-height:1.25}
+.kpi small{font-size:11.5px;color:var(--ink3)}
+.kpi small.good{color:#7CFFD0}.kpi small.bad{color:#FFC04D}
+.kpi .bar{height:6px;margin-top:4px}
+.pend{background:linear-gradient(160deg,rgba(255,170,0,.16),rgba(255,170,0,.04));border-color:rgba(255,170,0,.35)}
+.pend .wt{background:rgba(255,170,0,.14);color:#FFC04D;border-color:rgba(255,170,0,.35);box-shadow:none}
+.pend .cnt{font-size:12px;color:#FFC04D;font-weight:600}
+.wcard{border-color:rgba(0,255,163,.35)!important}
+/* week bars */
+.wkb{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;height:150px;margin:10px 0 16px}
+.wkb>div{display:grid;justify-items:center;gap:6px;align-self:stretch;align-content:end}
+.wkb i{display:block;width:72%;border-radius:8px;background:linear-gradient(180deg,rgba(158,140,255,.6),rgba(110,56,255,.35))}
+.wkb .on i{background:linear-gradient(180deg,#B9A6FF,#6E38FF);box-shadow:0 0 18px rgba(110,56,255,.55)}
+.wkb span{font-size:11px;color:var(--ink3)}
+.wkb em{font-style:normal;font-size:11px;font-weight:700;color:#fff;min-height:14px}
+/* auth */
+.authv4{max-width:420px;margin:0 auto;padding-top:6vh}
+.authv4 .lg{display:block;width:150px;height:150px;margin:0 auto 6px;filter:drop-shadow(0 0 30px rgba(0,255,163,.3)) drop-shadow(0 0 40px rgba(110,56,255,.25))}
+.authv4 h1{text-align:center;font-size:36px;font-weight:700}
+.authv4 .tag{text-align:center;color:var(--ink2);line-height:1.7;margin:6px 0 22px}
+.authv4 .lab{display:flex;align-items:center;gap:6px}
+.authv4 .foot{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--ink3);font-size:12.5px;margin-top:28px}
+/* wrapped */
+.wrap::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(70% 40% at 50% 0%,color-mix(in srgb,var(--wa) 35%,transparent),transparent 70%)}
+.wlogo{width:150px;height:150px;align-self:center;filter:drop-shadow(0 0 30px color-mix(in srgb,var(--wa) 60%,transparent))}
+.wbig{color:#fff}.wbig span{color:var(--wa)}
 </style>
 </head>
 <body>
@@ -335,7 +438,7 @@ em.warn{font-style:normal}
 
 <nav class="tabbar" id="tabbar" aria-label="التنقل الرئيسي">
  <button data-act="tab" data-v="home" aria-current="page"><i data-ic="home"></i><span>الرئيسية</span></button>
- <button data-act="tab" data-v="tx"><i data-ic="list"></i><span>المعاملات</span></button>
+ <button data-act="tab" data-v="tx"><i data-ic="list"></i><span>العمليات</span></button>
  <button data-act="add" aria-label="إضافة معاملة"><span class="fab"><i data-ic="plus"></i></span></button>
  <button data-act="tab" data-v="stats"><i data-ic="bars"></i><span>التحليلات</span></button>
  <button data-act="tab" data-v="more"><i data-ic="grid"></i><span>المزيد</span></button>
@@ -579,7 +682,7 @@ const ruleCat=r=>r&&(typeof r==='string'?r:r.cat);
 function guessFor(text,kind){text=String(text||'');if(kind==='inc')return /راتب|salary/i.test(text)?'salary':/مشروع|عميل/i.test(text)?'project':null;const rc=ruleCat(S.rules&&S.rules['M:'+mkey(text)]);if(rc&&CAT[rc]&&!CAT[rc].inc)return rc;return guessCat(text)}
 
 /* ---------- formatting ---------- */
-let CURL='SAR';
+let CURL='ريال';
 function fmtN(n,dec=true){const r=Math.round(Math.abs(n)*100)/100;return r.toLocaleString('en-US',dec&&!Number.isInteger(r)?{minimumFractionDigits:2,maximumFractionDigits:2}:{maximumFractionDigits:0})}
 function M(n,o={}){const sign=o.sign||'',neg=n<0&&!sign;return `<span class="amt${o.cls?' '+o.cls:''}">${sign}${neg?'-':''}${fmtN(n,o.dec!==false)}<small>${esc(CURL)}</small></span>`}
 const kfmt=v=>v>=1e6?(Math.round(v/1e5)/10)+'M':v>=1000?(Math.round(v/100)/10)+'k':String(Math.round(v));
@@ -596,7 +699,7 @@ const countAr=(n,one,two,many,lots)=>n===1?one:n===2?two:n<=10?`${n} ${many}`:`$
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 
 /* ---------- data ---------- */
-const S0={budget:0,startDay:27,limits:{},name:'',cur:'SAR',opening:0,balSet:false,rules:{}};
+const S0={budget:0,startDay:27,limits:{},name:'',cur:'ريال',opening:0,balSet:false,rules:{}};
 let S={...S0},TX=[],GOALS=[],BILLS=[],DOCS=new Map();
 const Store={ready:false,status:'loading'};
 const SB_URL='https://albhrwboofutkmekgron.supabase.co',SB_KEY='sb_publishable_Mfoju9PTBPFaJskWhDuADg_sOD5iWwT',FN=SB_URL+'/functions/v1/ingest',CK='mybudget.cache';
@@ -605,7 +708,7 @@ function normLimits(l){const o={};for(const [k,v] of Object.entries(l||{})){cons
 function derive(){
  _cs=null;
  const st=DOCS.get('_settings')||{};
- S={...S0,...st};S.limits=normLimits(st.limits);S.rules=st.rules||{};S.budget=+S.budget||0;S.startDay=clamp(parseInt(S.startDay)||27,1,28);S.opening=+S.opening||0;CURL=S.cur||'SAR';
+ S={...S0,...st};S.limits=normLimits(st.limits);S.rules=st.rules||{};S.budget=+S.budget||0;S.startDay=clamp(parseInt(S.startDay)||27,1,28);S.opening=+S.opening||0;CURL=S.cur||'ريال';
  TX=[];GOALS=[];BILLS=[];
  for(const d of DOCS.values()){
   if(d.id==='_settings'||d.id==='_cards')continue;
@@ -662,13 +765,14 @@ async function loadAll(){
  DOCS=new Map(data.map(r=>[r.id,{...r.data,id:r.id}]));
  Store.ready=true;Store.status='cloud';derive();cacheSave();render();
  if(!chan)subscribe();
+ loadLastSms();
  routeHash(location.hash.slice(1))
 }
 function subscribe(){
  chan=sbc.channel('docs-live').on('postgres_changes',{event:'*',schema:'public',table:'docs'},p=>{
   if(p.eventType==='DELETE'){if(p.old&&p.old.id)DOCS.delete(p.old.id)}
   else if(p.new&&p.new.user_id===USER.id){const had=DOCS.has(p.new.id);DOCS.set(p.new.id,{...p.new.data,id:p.new.id});if(!had&&p.new.data&&p.new.data.review&&!document.hidden)toast('وصلت عملية جديدة تحتاج تصنيف','صنّفها',()=>openReview(p.new.id))}
-  derive();cacheSave();scheduleRender();
+  derive();cacheSave();scheduleRender();if(p.new&&p.new.data&&p.new.data.src==='sms'){LASTSMS=Date.now();lsSet('mb.lastSms',String(LASTSMS))}
  }).subscribe();
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&USER)loadAll()});
@@ -796,24 +900,39 @@ function donut(parts,tot){const z=150,sw=20,r=(z-sw)/2,C=2*Math.PI*r,c=z/2,gap=p
 
 /* ---------- views ---------- */
 const VIEWS={};
-const homeTop=N=>`<header class="top"><div class="hrow"><button class="av" data-act="tab" data-v="more" aria-label="المزيد والإعدادات">${avatarInner()}</button><div><div class="hello">${S.name?'أهلاً '+esc(S.name):'أهلاً بك'}</div><h1 class="ttl">ميزانيتي<span class="logo">${ic('bars',20)}</span></h1></div></div><button class="icbtn" data-act="notifs" aria-label="التنبيهات">${ic('bell')}${N?`<i class="badge">${N}</i>`:''}</button></header>`;
-const pendingCard=()=>{const n=pending().length;return n?`<button class="card pend" data-act="push" data-v="review"><span class="wt sm">${ic('bell',24)}</span><span class="rt"><b>${countAr(n,'عملية وحدة','عمليتين','عمليات','عملية')} بانتظار تصنيفك</b><span class="muted small">صنّفها مرة وحدة، وبعدها تتصنّف لحالها</span></span>${ic('chev',18)}</button>`:''};
+let LASTSMS=+lsGet('mb.lastSms')||0;
+async function loadLastSms(){try{const {data}=await sbc.from('sms_log').select('created_at').order('created_at',{ascending:false}).limit(1);if(data&&data[0]){LASTSMS=new Date(data[0].created_at).getTime();lsSet('mb.lastSms',String(LASTSMS));scheduleRender()}}catch(e){}}
+const linked=()=>!!(LASTSMS||lsGet('mb.ikey')||TX.some(t=>t.src==='sms'));
+function agoAr(ts){const m=Math.max(1,Math.round((Date.now()-ts)/6e4));if(m<60)return m<=1?'قبل دقيقة':m===2?'قبل دقيقتين':m<=10?`قبل ${m} دقائق`:`قبل ${m} دقيقة`;const h=Math.round(m/60);if(h<24)return h===1?'قبل ساعة':h===2?'قبل ساعتين':h<=10?`قبل ${h} ساعات`:`قبل ${h} ساعة`;const d=Math.round(h/24);return d===1?'أمس':d===2?'قبل يومين':d<=10?`قبل ${d} أيام`:`قبل ${d} يوم`}
+const linkPill=()=>{if(!linked())return `<button class="lpill off" data-act="push" data-v="shortcut"><i></i>ما ربطت رسائل البنك للحين · اربطها</button>`;const last=Math.max(LASTSMS,...TX.filter(t=>t.src==='sms').map(t=>t.created||t.date||0),0);if(!last)return `<div class="lpill"><i></i>متصل بالراجحي · بانتظار أول رسالة</div>`;const late=Date.now()-last>3*DAY;return `<button class="lpill${late?' late':''}" data-act="push" data-v="shortcut"><i></i>${late?'ما وصلتني رسائل من البنك '+agoAr(last)+' · تأكد من الاختصار':'متصل بالراجحي · آخر رسالة '+agoAr(last)}</button>`};
+const hiAr=()=>{const h=new Date().getHours();return h>=4&&h<12?'صباح الخير':'مساء الخير'};
+const homeTop=N=>`<header class="hhead"><div class="who"><button class="av" data-act="tab" data-v="more" aria-label="المزيد والإعدادات">${avatarInner()}</button><div><div class="hello">${hiAr()}</div><b>${S.name?'يا '+esc(S.name.trim().split(/\s+/)[0]):'يا هلا'}</b></div></div><button class="icbtn" data-act="notifs" aria-label="التنبيهات">${ic('bell')}${N?`<i class="badge">${N}</i>`:''}</button></header><div class="brand"><img src="logo-sm.png" alt="" width="34" height="34"><b>ميزانيتي</b></div>`;
+function dayRing(dl,tot){const z=104,sw=9,r=(z-sw)/2,C=2*Math.PI*r,p=Math.max(.04,Math.min(1,1-dl/Math.max(dl,tot))),c=z/2,a=p*2*Math.PI-Math.PI/2;return `<svg viewBox="0 0 ${z} ${z}" width="${z}" height="${z}" aria-hidden="true"><defs><linearGradient id="drg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00FFA3"/><stop offset="1" stop-color="#00E5FF"/></linearGradient></defs><circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="${sw}"/><circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="url(#drg)" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="${(p*C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 ${c} ${c})"/><circle cx="${(c+r*Math.cos(a)).toFixed(1)}" cy="${(c+r*Math.sin(a)).toFixed(1)}" r="6" fill="#E9FFF6"/></svg>`}
+const pendingCard=()=>{const L=pending(),n=L.length;if(!n)return'';const t=L[0];return `<button class="card pend" data-act="push" data-v="review"><span class="wt sm">${ic('bell',22)}</span><span class="rt"><b>بانتظار تصنيفك</b><span class="muted small">${t.kind==='inc'?'جاتك':t.cat==='transfer'?'حوّلت':'دفعت'} ${fmtN(t.amount,false)} ريال${t.merchant?' عند «'+esc(t.merchant)+'»':''} · وش هذا؟</span></span><span class="cnt">${countAr(n,'عملية','عمليتين','عمليات','عملية')}</span></button>`};
 const welcomeHTML=()=>`<section class="card welcome"><h2>يا هلا! خلنا نبدأ</h2><p>اربط رسائل الراجحي مرة وحدة، وكل عملية توصلك تنضاف هنا لحالها.</p><button class="btn white" data-act="push" data-v="shortcut">${ic('link',19)} اربط رسائل البنك</button><button class="btn glass" data-act="add">${ic('plus',19)} إضافة معاملة</button><button class="link light" data-act="demo">${ic('spark',16)} شوف التطبيق ببيانات تجريبية</button></section>`;
 VIEWS.home=()=>{
- if(Store.status==='loading')return homeTop(0)+'<div class="skel" style="height:150px;margin-top:0"></div><div class="duo"><div class="skel" style="margin:0;height:96px"></div><div class="skel" style="margin:0;height:96px"></div></div><div class="skel" style="height:240px"></div>';
- const cyc=cycleRange(0),cur=inRange(TX,cyc),exp=sumK(cur,'exp'),inc=sumK(cur,'inc');
- const cmp=compare(),N=notifs().length,top=catTotals(cur.filter(t=>t.kind==='exp')).slice(0,3);
- const left=S.budget-exp,p=S.budget?exp/S.budget:0,dl=Math.max(1,Math.ceil((cyc[1]-Date.now())/DAY));
+ if(Store.status==='loading')return homeTop(0)+'<div class="skel" style="height:150px;margin-top:0"></div><div class="kpis"><div class="skel" style="margin:0;height:96px"></div><div class="skel" style="margin:0;height:96px"></div></div><div class="skel" style="height:240px"></div>';
+ const cyc=cycleRange(0),cur=inRange(TX,cyc),exp=sumK(cur,'exp'),N=notifs().length,top=catTotals(cur.filter(t=>t.kind==='exp'&&t.amount>0)).slice(0,3);
+ const bal=balanceNow(),np=nextPay(),dl=Math.max(1,Math.ceil((np-Date.now())/DAY)),tot=Math.max(dl,Math.round((np-cyc[0])/DAY)),per=Math.max(0,bal/dl);
+ const w0=startOfDay(Date.now())-6*DAY,wk=sumK(TX.filter(t=>t.date>=w0),'exp'),pw=sumK(TX.filter(t=>t.date>=w0-7*DAY&&t.date<w0),'exp'),wd=wk-pw;
+ const g=GOALS.filter(x=>+x.target>0).map(x=>({x,p:(+x.saved||0)/(+x.target)})).sort((a,b)=>b.p-a.p)[0];
+ const full=S.budget>0&&TX.some(t=>t.date<cyc[0]),left=S.budget-exp,bp=S.budget?exp/S.budget:0;
  const ups=BILLS.map(b=>({b,d:nextDue(b)})).filter(x=>dueDays(x.d)<=7).sort((a,b)=>a.d-b.d).slice(0,3);
- return homeTop(N)+pendingCard()+wrapCard()+installBanner()+demoFlag()+`
- <button class="card bal" data-act="balance" aria-label="الرصيد الحالي، اضغط للضبط"><span class="bt"><span class="lbl">إجمالي الرصيد الحالي</span><span class="big">${M(balanceNow())}</span>${cmp?`<span class="cmp ${cmp.good?'good':'bad'}">${ic(cmp.good?'trdown':'trend',15)}${cmp.txt}</span>`:S.balSet?'':'<span class="cmp muted">اضغط هنا لضبط رصيدك الحالي</span>'}</span><span class="wt">${ic('wallet',30)}</span></button>
- <div class="duo"><button class="card mini exp" data-act="seeTx" data-v="exp"><span class="mh"><span>المصروفات</span>${ic('outbox',22)}</span>${M(exp)}</button><button class="card mini inc" data-act="seeTx" data-v="inc"><span class="mh"><span>الدخل</span>${ic('inbox',22)}</span>${M(inc)}</button></div>
- ${!TX.length?welcomeHTML():''}
- <section><button class="card bmini" data-act="push" data-v="budgets"><span class="bmh"><span><b>ميزانية ${cycleLabel(cyc)}</b><span class="muted small">${S.budget?(left>=0?`متبقي ${M(left)} · ${M(left/dl,{dec:false})} باليوم`:`تجاوزت الميزانية بـ ${M(-left)}`):'اضغط لتحديد ميزانيتك الشهرية'}</span></span>${S.budget?`<b class="bp">${Math.round(p*100)}%</b>`:ic('chev',18)}</span><span class="bar lg"><i style="width:${Math.min(100,p*100)}%;${p>=1?'background:var(--red)':p>=.8?'background:var(--yellow)':''}"></i></span></button></section>
- ${TX.length?`<section class="card"><div class="chead"><h2>${UI.lineMode==='cum'?'المصروف التراكمي':'المصروفات اليومية'}</h2><button class="pill" data-act="homeCyc">${UI.homeCyc?'الشهر الماضي':'هذا الشهر'}${ic('chevd',14)}</button></div><div class="seg sm">${segBtns('lineMode',[['day','يومي'],['cum','تراكمي']])}</div><div id="lineChart" class="chart" role="img" aria-label="رسم المصروفات خلال الشهر"></div>${UI.lineMode==='cum'&&S.budget?'<p class="muted small">الخط المتقطع: الصرف المتوازن مع ميزانيتك</p>':''}</section>`:''}
- ${top.length?`<section><div class="shead"><h2>أكثر التصنيفات صرفاً</h2><button class="link" data-act="tab" data-v="stats">التحليلات</button></div><div class="tops">${top.map(([id,v])=>`<button class="card tc" data-act="seeCat" data-v="${id}">${ci(id)}<span>${CAT[id].n}</span><b>${pct(v,exp)}%</b></button>`).join('')}</div></section>`:''}
+ const pd=new Date(np);
+ return homeTop(N)+linkPill()+wrapCard()+installBanner()+demoFlag()+`
+ <button class="card balv4" data-act="balance" aria-label="الرصيد الحالي، اضغط للضبط"><span class="bt"><span class="lbl">رصيدك الحالي</span><span class="big">${M(bal)}</span>${S.balSet||TX.length?`<span class="perday${per<50?' low':''}">تقدر تصرف ${fmtN(per,false)} ريال باليوم لين الراتب</span>`:'<span class="cmp muted">اضغط هنا لضبط رصيدك الحالي</span>'}</span><span class="dring">${dayRing(dl,tot)}<span><b>${dl}</b><small>${dl===1?'يوم':dl===2?'يومين':dl<=10?'أيام':'يوم'} للراتب</small></span></span></button>
+ <div class="kpis">
+ <div class="card kpi" style="--c:#00E5FF"><span class="kh">${ic('cal',16)}باقي على الراتب</span><b>${daysAr(dl)}</b><small>${pd.toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{weekday:'long',day:'numeric',month:'long'})}</small></div>
+ <div class="card kpi"><span class="kh">${ic('wallet',16)}تقدر تصرف باليوم</span><b>${M(per,{dec:false})}</b><small>لين ينزل الراتب</small></div>
+ <button class="card kpi" data-act="week" style="--c:#9E8CFF"><span class="kh">${ic('trend',16)}صرفت هالأسبوع</span><b>${M(wk,{dec:false})}</b>${pw>0&&Math.abs(wd)>=1?`<small class="${wd<=0?'good':'bad'}">${wd<=0?'أقل':'أكثر'} من اللي قبله بـ ${fmtN(Math.abs(wd),false)}</small>`:'<small>آخر ٧ أيام</small>'}</button>
+ ${g?`<button class="card kpi" data-act="push" data-v="goals" style="--c:#00E5FF"><span class="kh">${ic('target',16)}${esc(g.x.name)}</span><b>${Math.round(g.p*100)}%</b><span class="bar"><i style="width:${Math.min(100,g.p*100)}%"></i></span></button>`:`<button class="card kpi" data-act="addGoal" style="--c:#00E5FF"><span class="kh">${ic('target',16)}هدف</span><b>حط هدفك</b><small>سفرة، سيارة، أي شي</small></button>`}
+ </div>
+ <section>${pendingCard()}</section>
+ ${!linked()&&!TX.length?welcomeHTML():''}
+ ${full?`<section><button class="card bmini" data-act="push" data-v="budgets"><span class="bmh"><span><b>ميزانية ${cycleLabel(cyc)}</b><span class="muted small">${left>=0?`متبقي ${M(left)}`:`تجاوزت الميزانية بـ ${M(-left)}`}</span></span><b class="bp">${Math.round(bp*100)}%</b></span><span class="bar lg"><i style="width:${Math.min(100,bp*100)}%;${bp>=1?'background:var(--red)':bp>=.8?'background:var(--yellow)':''}"></i></span></button></section>`:''}
+ ${TX.length?`<section class="card"><div class="chead"><h2>صرف هالشهر</h2><button class="pill" data-act="homeCyc">${UI.homeCyc?'الشهر الماضي':'من '+dShort(cyc[0])}${ic('chevd',14)}</button></div><div class="seg sm">${segBtns('lineMode',[['day','يومي'],['cum','تراكمي']])}</div><div id="lineChart" class="chart" role="img" aria-label="رسم المصروفات خلال الشهر"></div>${top.length?`<div class="tops" style="margin-top:8px">${top.map(([id,v])=>`<button class="card tc" data-act="seeCat" data-v="${id}">${ci(id)}<span>${CAT[id].n}</span><b>${M(v,{dec:false})}</b></button>`).join('')}</div>`:''}</section>`:''}
  ${ups.length?`<section><div class="shead"><h2>التزامات قريبة</h2><button class="link" data-act="push" data-v="bills">الكل</button></div><div class="card list">${ups.map(({b,d})=>billRow(b,d)).join('')}</div></section>`:''}
- ${TX.length?`<section><div class="shead"><h2>آخر المعاملات</h2><button class="link" data-act="tab" data-v="tx">عرض الكل</button></div><div class="card list">${TX.slice(0,5).map(txRow).join('')}</div></section>`:''}`;
+ ${TX.length?`<section><div class="shead"><h2>آخر العمليات</h2><button class="link" data-act="tab" data-v="tx">عرض الكل</button></div><div class="card list">${TX.slice(0,5).map(txRow).join('')}</div></section>`:''}`;
 };
 function txFiltered(){
  let L=TX;const p=UI.txPer;
@@ -845,7 +964,7 @@ VIEWS.stats=()=>{
  const N=UI.stPer==='year'?6:3,months=[];for(let k=-(N-1);k<=0;k++){const c=cycleRange(k);months.push({l:cycleLabel(c),v:sumK(inRange(TX,c),'exp'),on:k===0})}
  const mx=Math.max(1,...months.map(m=>m.v)),mi=months.reduce((b,m,i)=>m.v>months[b].v?i:b,0);
  const ins=insights().slice(0,2),mer=merchTotals(L).slice(0,5);
- return `<header class="top"><h1 class="ttl">التحليلات<span class="logo">${ic('bars',20)}</span></h1></header>
+ return `<header class="top"><h1 class="ttl">التحليلات</h1></header>
  <div class="seg">${segBtns('stPer',[['week','أسبوع'],['month','شهر'],['q','3 أشهر'],['year','سنة']])}</div>
  <section class="card"><h2 class="mb">توزيع المصروفات</h2>${tot?`<div class="dn"><div class="dnw">${donut(parts,tot)}<div class="ctr"><b>${fmtN(tot,false)}</b><span>${esc(CURL)}</span></div></div><div class="legend">${parts.map(p=>`<div class="lgd" style="--c:${p.c}"><i></i><span>${p.n}<small class="amt">${fmtN(p.v,false)}</small></span><b>${pct(p.v,tot)}%</b></div>`).join('')}</div></div>`:emptyHTML('pie','ما فيه مصاريف في هذه الفترة','')}</section>
  <section class="card avg"><span class="rt"><span class="muted small">متوسط الصرف اليومي</span><b class="md">${M(avg,{dec:false})}</b></span><span class="wt sm">${ic('trend',24)}</span></section>
@@ -936,13 +1055,13 @@ VIEWS.shortcut=()=>{const key=lsGet('mb.ikey');return subTop('ربط رسائل 
  <div class="lab">٣. سوّ الأتمتة في الاختصارات</div>
  <ol class="steps"><li>افتح <b>الاختصارات</b> ← <b>الأتمتة</b> ← <b>+</b> ← <b>الرسالة</b>.</li><li>عند <b>المرسل</b> اختر الراجحي، بنفس الاسم اللي تجيك منه الرسائل (غالباً AlRajhiBank).</li><li>اختر <b>تشغيل فوراً</b>، ثم <b>التالي</b> ← <b>أتمتة فارغة جديدة</b>.</li><li>أضف إجراء <b>الحصول على محتويات URL</b>، وحط فيه رابط الإرسال.</li><li>اضغط السهم جنب الرابط: <b>الطريقة</b> اختر POST، و<b>نص الطلب</b> اختر JSON.</li><li>أضف حقل <b>نص</b>: اسمه <code>key</code> وقيمته مفتاح الربط.</li><li>أضف حقل <b>نص</b> ثاني: اسمه <code>text</code>، وقيمته اختر المتغير <b>مُدخل الاختصار</b>، ثم اضغط عليه واختر <b>المحتوى</b>.</li><li>اختياري: أضف إجراء <b>إظهار إشعار</b> وحط فيه <b>محتويات URL</b>، عشان يطلع لك ملخص كل عملية.</li><li>اضغط <b>تم</b>.</li></ol>
  ${key?`<button class="btn" data-act="testKey">${ic('check',18)} جرّب المفتاح</button>`:''}</div>`};
-function authHTML(){return `<div class="auth"><span class="wt" style="margin:28px auto 14px">${ic('bars',30)}</span><h1 class="ttl" style="justify-content:center">ميزانيتي</h1><p class="muted center" style="margin:6px 0 20px;line-height:1.6">سجّل دخولك عشان تنحفظ بياناتك في حسابك، وتوصلك عمليات البنك تلقائياً.</p>
- <div class="seg">${segBtns('authMode',[['in','تسجيل الدخول'],['up','حساب جديد']])}</div>
- <form id="authForm"><label class="lab" for="aEmail">الإيميل</label><input id="aEmail" class="field" type="email" autocomplete="email" inputmode="email" required dir="ltr">
- <label class="lab" for="aPass">كلمة المرور</label><input id="aPass" class="field" type="password" autocomplete="${UI.authMode==='up'?'new-password':'current-password'}" minlength="8" required dir="ltr">
- <button class="btn" type="submit" style="margin-top:18px">${UI.authMode==='up'?'إنشاء الحساب':'دخول'}</button></form>
- ${UI.authMode==='in'?`<button class="link" data-act="forgot" style="margin:8px auto 0;display:flex">نسيت كلمة المرور؟</button>`:'<p class="muted small center" style="margin-top:12px;line-height:1.6">بيوصلك إيميل تأكيد. افتح الرابط اللي فيه، ثم ارجع هنا وسجّل دخول.</p>'}
- <p class="small center" id="aMsg" style="margin-top:14px;line-height:1.6"></p></div>`}
+function authHTML(){const up=UI.authMode==='up';return `<div class="authv4"><img class="lg" src="logo-green.png" alt="" width="150" height="150"><h1>ميزانيتي</h1><p class="tag">رسائل بنكك تتحول لصورة واضحة<br>لوين تروح فلوسك</p>
+ <form id="authForm"><label class="lab" for="aEmail">${ic('msg',16)}الإيميل</label><input id="aEmail" class="field" type="email" autocomplete="email" inputmode="email" required dir="ltr" placeholder="name@example.com">
+ <label class="lab" for="aPass">${ic('info',16)}كلمة المرور</label><input id="aPass" class="field" type="password" autocomplete="${up?'new-password':'current-password'}" minlength="8" required dir="ltr">
+ <button class="btn" type="submit" style="margin-top:22px">${up?'إنشاء الحساب':'دخول'}</button></form>
+ <button class="btn ghost" data-act="seg" data-k="authMode" data-v="${up?'in':'up'}">${up?'عندي حساب، سجّل دخول':'حساب جديد'}</button>
+ ${up?'<p class="muted small center" style="margin-top:12px;line-height:1.6">بيوصلك إيميل تأكيد. افتح الرابط اللي فيه، ثم ارجع هنا وسجّل دخول.</p>':`<button class="link" data-act="forgot" style="margin:8px auto 0;display:flex">نسيت كلمة المرور؟</button>`}
+ <p class="small center" id="aMsg" style="margin-top:14px;line-height:1.6"></p><div class="foot">${ic('check',14)}بياناتك لك وحدك · ما أحد يشوفها</div></div>`}
 /* ---------- render ---------- */
 let rq=0,ro=null;
 function scheduleRender(){if(rq)return;rq=requestAnimationFrame(()=>{rq=0;render()})}
@@ -1061,7 +1180,7 @@ function openBackup(){openSheet('backup',shHead('النسخ الاحتياطي')
 let deferredPrompt=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e});
 function openInstall(){openSheet('install',shHead('تثبيت التطبيق')+(isStandalone()?`<p class="muted">التطبيق مثبّت ويشتغل من الشاشة الرئيسية.</p>`:`${deferredPrompt?`<button class="btn" data-act="doInstall">${ic('download',18)} تثبيت الآن</button>`:''}<ol class="steps"><li>افتح رابط التطبيق في <b>Safari</b>.</li><li>اضغط زر المشاركة تحت الشاشة.</li><li>اختر <b>إضافة إلى الشاشة الرئيسية</b> ثم <b>إضافة</b>.</li><li>افتح «ميزانيتي» من أيقونته، ويشتغل بشاشة كاملة وبدون إنترنت.</li></ol><p class="note">ابدأ استخدامه من الأيقونة، لأن بيانات التطبيق المثبّت منفصلة عن Safari. ولو حذفت الأيقونة تنحذف بياناتها معها، فخذ نسخة احتياطية من «المزيد» كل فترة.</p><p class="muted small" style="margin-top:12px">في أندرويد: من قائمة Chrome اختر «تثبيت التطبيق».</p>`))}
-function openAbout(){openSheet('about',shHead('حول التطبيق')+`<div class="card center" style="padding:22px"><span class="wt" style="margin:0 auto 12px">${ic('bars',30)}</span><h2>ميزانيتي</h2><p class="muted small">الإصدار 3.1</p></div><p class="muted" style="margin-top:14px;line-height:1.7">تطبيق شخصي يحسب ميزانيتك ومصاريفك. رسائل البنك توصل لخادمك الخاص بس، ومحد غيرك يوصل لها. بياناتك محفوظة في حسابك على خادمك الخاص في Supabase.</p>`)}
+function openAbout(){openSheet('about',shHead('حول التطبيق')+`<div class="card center" style="padding:22px"><img src="logo-green.png" alt="" width="110" height="110" style="display:block;margin:0 auto 8px"><h2>ميزانيتي</h2><p class="muted small">الإصدار 4.0</p></div><p class="muted" style="margin-top:14px;line-height:1.7">تطبيق شخصي يحسب ميزانيتك ومصاريفك. رسائل البنك توصل لخادمك الخاص بس، ومحد غيرك يوصل لها. بياناتك محفوظة في حسابك على خادمك الخاص في Supabase.</p>`)}
 
 /* ---------- SMS, demo, backup ---------- */
 function importSms(){
@@ -1230,7 +1349,7 @@ function routeHash(h){
 /* ---------- monthly story (Wrapped) ---------- */
 const CEM={food:'🍔',grocery:'🛒',fuel:'⛽',shop:'🛍️',bills:'🧾',subs:'📺',fun:'🎡',health:'💊',transfer:'💸',other:'📦',cash:'💵',fees:'🏦',family:'👨‍👩‍👦',rent:'🏠',debt:'📉',house:'🏡'};
 const em=c=>CEM[c]||'📦';
-const WCOL={good:['#0b3b2c','#e3f8ee','#6fe0ac'],bad:['#4a1515','#fde9e9','#f59a9a'],warn:['#46310a','#fdf2d9','#f5c46a'],info:['#26215C','#eeedfe','#afa9ec']};
+const WCOL={good:['#05120d','#eafff6','#00FFA3'],bad:['#120b03','#fff3de','#FFAA00'],warn:['#110d05','#fff3de','#FFC04D'],info:['#0a0c17','#eeedfe','#9E8CFF']};
 const RY=' ريال';
 function wrapSlides(off){
  const c=cycleRange(off),p=cycleRange(off-1),mon=cycleLabel(c);
@@ -1244,9 +1363,9 @@ function wrapSlides(off){
  /* 1 — the headline */
  if(inc>0&&saved>=0){
   const r=pct(saved,inc),d=P.length?saved-psaved:null;
-  sl.push({k:'good',h:`<div class="wk">شهر ${mon}</div><div class="wem">${r>=20?'😎':'🙂'}</div><p class="wt1">${r>=20?'ما شاء الله عليك':'طلعت منها على خير'} ${ya}، وفّرت</p><div class="wbig"><span data-count="${Math.round(saved)}">0</span><small>${RY}</small></div><p class="wt2">${r}٪ من دخلك ${r>=20?'💪':''}</p>${d!=null&&Math.abs(d)>=1?`<p class="wt3">${d>=0?`أحسن من الشهر اللي قبله بـ${fmtN(d,false)} 👏`:`أقل من الشهر اللي قبله بـ${fmtN(-d,false)}… نعوضها 🤝`}</p>`:''}`});
+  sl.push({k:'good',h:`<div class="wk">شهر ${mon}</div><img class="wlogo" src="logo-green.png" alt="" width="150" height="150"><p class="wt1">${r>=20?'ما شاء الله عليك':'طلعت منها على خير'} ${ya}، وفّرت</p><div class="wbig"><span data-count="${Math.round(saved)}">0</span><small>${RY}</small></div><p class="wt2">${r}٪ من دخلك ${r>=20?'💪':''}</p>${d!=null&&Math.abs(d)>=1?`<p class="wt3">${d>=0?`أحسن من الشهر اللي قبله بـ${fmtN(d,false)} 👏`:`أقل من الشهر اللي قبله بـ${fmtN(-d,false)}… نعوضها 🤝`}</p>`:''}`});
  }else if(inc>0){
-  sl.push({k:'bad',h:`<div class="wk">شهر ${mon}</div><div class="wem">🫠</div><p class="wt1">جبت العيد هالشهر ${ya}</p><div class="wbig">−<span data-count="${Math.round(-saved)}">0</span><small>${RY}</small></div><p class="wt2">صرفت أكثر من دخلك بهالمبلغ</p><p class="wt3">لا تشيل هم، الشهر الجاي نضبطها. كمّل وأوريك وين راحت 👇</p>`});
+  sl.push({k:'bad',h:`<div class="wk">شهر ${mon}</div><img class="wlogo" src="logo-gold.png" alt="" width="150" height="150"><p class="wt1">جبت العيد هالشهر ${ya}</p><div class="wbig">−<span data-count="${Math.round(-saved)}">0</span><small>${RY}</small></div><p class="wt2">صرفت أكثر من دخلك بهالمبلغ</p><p class="wt3">لا تشيل هم، الشهر الجاي نضبطها. كمّل وأوريك وين راحت 👇</p>`});
  }else{
   sl.push({k:'info',h:`<div class="wk">شهر ${mon}</div><div class="wem">🧾</div><p class="wt1">صرفت هالشهر</p><div class="wbig"><span data-count="${Math.round(exp)}">0</span><small>${RY}</small></div><p class="wt3">وما سجّلت فيه دخل، فما أقدر أحسب كم وفّرت.</p>`});
  }
@@ -1323,7 +1442,7 @@ document.addEventListener('keydown',e=>{if(!WR)return;if(e.key==='Escape')closeW
 const wrapCard=()=>{
  const c=cycleRange(-1),cur=cycleRange(0);
  if(Date.now()-cur[0]>10*DAY||lsGet('mb.wrapSeen')===String(c[0])||!inRange(TX,c).length)return '';
- return `<button class="card wcard" data-act="wrap"><span class="wem2">📊</span><span class="rt"><b>ملخص شهر ${cycleLabel(c)} جاهز</b><span class="muted small">شوف وش صار بفلوسك قبل ما تصرف ريال 👀</span></span>${ic('chev',18)}</button>`;
+ return `<button class="card wcard" data-act="wrap"><img src="logo-sm.png" alt="" width="40" height="40" style="flex:none"><span class="rt"><b>ملخص شهر ${cycleLabel(c)} جاهز</b><span class="muted small">شوف وش صار بفلوسك قبل ما تصرف ريال 👀</span></span>${ic('chev',18)}</button>`;
 };
 
 /* ---------- the week ---------- */
@@ -1332,7 +1451,8 @@ function openWeek(){
  const bal=balanceNow(),dl=Math.max(1,Math.ceil((nextPay()-Date.now())/DAY)),per=bal/dl;
  const near=Object.entries(S.limits||{}).map(([id,l])=>{const v=inRange(TX,cycleRange(0)).filter(t=>t.kind==='exp'&&t.cat===id).reduce((a,t)=>a+t.amount,0);return {id,l,v}}).filter(x=>x.v>=x.l*0.8);
  const mood=bal<=0?'🚨 رصيدك خلص قبل الراتب… خفّف لين ينزل':per<50?'⚠️ الوضع ضيّق… هالأيام خلّك على الضروري':'تقدر 💪';
- openSheet('week',shHead('أسبوعك 📅')+`<div class="card center" style="padding:20px 16px"><span class="muted small">صرفت آخر ٧ أيام</span><div style="font-size:32px;font-weight:700;margin:6px 0">${M(sp)}</div><p class="muted small" style="line-height:1.7;margin:0">باقي لك ${M(bal)} و${daysAr(dl)} على الراتب<br>يعني ${M(Math.max(0,per),{dec:false})} باليوم · ${mood}</p></div>`
+ const dv=[...Array(7)].map((_,i)=>{const a=s+i*DAY;return {d:a,v:sumK(L.filter(t=>t.date>=a&&t.date<a+DAY),'exp')}}),dm=Math.max(1,...dv.map(x=>x.v)),di=dv.reduce((b,x,i)=>x.v>dv[b].v?i:b,0),DN=['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'];
+ openSheet('week',shHead('ملخص أسبوعك')+`<div class="card center" style="padding:20px 16px"><span class="muted small">صرفت آخر ٧ أيام</span><div style="font-size:32px;font-weight:700;margin:6px 0">${M(sp)}</div><div class="wkb" role="img" aria-label="الصرف اليومي آخر ٧ أيام">${dv.map((x,i)=>`<div class="${i===di&&x.v>0?'on':''}"><em>${i===di&&x.v>0?fmtN(x.v,false):''}</em><i style="height:${Math.max(4,Math.round(x.v/dm*100))}px"></i><span>${DN[new Date(x.d).getDay()]}</span></div>`).join('')}</div><p class="muted small" style="line-height:1.7;margin:0">باقي لك ${M(bal)} و${daysAr(dl)} على الراتب<br>يعني ${M(Math.max(0,per),{dec:false})} باليوم · ${mood}</p></div>`
   +(near.length?`<div class="card list">${near.map(x=>`<div class="txr">${ci(x.id)}<span class="tt"><b>${x.v>x.l?'🚨':'⚠️'} ${CAT[x.id].n}</b><span>${x.v>x.l?'تعدّيت الحد بـ '+fmtN(x.v-x.l,false):'باقي '+fmtN(x.l-x.v,false)+' وتخلص الميزانية'}</span></span></div>`).join('')}</div>`:'')
   +(ct.length?`<h3 class="gh">وين راحت هالأسبوع</h3><div class="card list">${ct.map(([id,v])=>`<div class="txr">${ci(id)}<span class="tt"><b>${em(id)} ${CAT[id].n}</b></span>${M(v)}</div>`).join('')}</div>`:`<div class="card">${emptyHTML('spark','ما صرفت شي هالأسبوع','أسبوع هادي 😌')}</div>`));
 }
